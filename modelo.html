@@ -72,7 +72,7 @@ addEventListener('resize',size);size();
 
 async function getGLB(){
  if(window.GLB_B64){const b=atob(window.GLB_B64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
- const url=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'modelo.glb':'/_blob/f12035c091f63b85dd82a764433e62a6';
+ const url='modelo.glb';
  const r=await fetch(url);if(!r.ok)throw new Error('descarga '+r.status);const tot=15584868;
  if(!r.body){$('lb').style.width='60%';return await r.arrayBuffer()}
  const rd=r.body.getReader();const parts=[];let got=0;
