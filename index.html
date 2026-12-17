@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edificio Curahuasi AP-026</title>
+<meta name="claude:search" content="Sitio web interactivo de un edificio de uso mixto de siete niveles: salón de eventos, cafetería, departamentos y un dúplex con terraza mirador. Se recorre el edificio piso por piso con plantas, isometrías e imágenes, se ven las ambientaciones del salón, las áreas, el presupuesto referencial y las etapas de obra, y se abre un modelo 3D que se puede girar y cortar por nivel. Estilo de monografía de arquitectura con fotos a sangre, piedra y color adobe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171513);--ink:light-dark(#1b1916,#efebe5);--mut:light-dark(#5e5850,#b3aca2);--pl:light-dark(#efece7,#221f1c);--ln:light-dark(#dcd7cf,#3a3530);--ad:#a8563e;--adk:light-dark(#8e4630,#d98a6f);--st:#3b3631;--wd:#b98f5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ad);outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin-inline:auto}
+.pl{background:var(--pl)}
+.dk{background:#1b1916;color:#efebe5}
+.note{font-size:14px;color:var(--mut)}
+.dk .note{color:#b3aca2}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut)}
+
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none;height:56px}
+nav b{font-weight:600;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .scroll a{flex:none;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:15px;color:var(--mut)}
+nav .scroll a:hover{color:var(--ink);background:var(--pl)}
+
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,15,12,.88),rgba(18,15,12,.25) 55%,rgba(18,15,12,0))}
+.hero .w{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6.5vw,84px);max-width:13ch}
+.hero p{color:#e6dfd6;font-size:clamp(16px,1.6vw,19px)}
+.kp{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px}
+.kp div{border-top:2px solid var(--wd);padding-top:8px}
+.kp strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:500}
+.kp span{font-size:14px;color:#d4ccc1}
+
+/* edificio interactivo */
+.exp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:28px}
+.bld{display:flex;flex-direction:column;gap:3px;position:sticky;top:76px}
+.bld .roof{height:46px;background:var(--st);clip-path:polygon(0 100%,50% 0,100% 100%);margin:0 -8px}
+.bld button{border:0;text-align:left;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;background:#c7a48a;color:#2a1d15;border-radius:2px;transition:transform .15s}
+.bld button.s{background:repeating-linear-gradient(0deg,#7b7268 0 14px,#6d655c 14px 15px),#7b7268;color:#fff;min-height:58px}
+.bld button.t{background:#8a7a68;color:#fff}
+.bld button:hover{transform:translateX(4px)}
+.bld button[aria-pressed=true]{background:var(--ad);color:#fff;transform:translateX(8px)}
+.bld button small{font-size:13px;opacity:.85}
+.bld .gr{height:6px;background:var(--st);margin:0 -14px}
+.pane h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--mut);font-size:15px;margin-bottom:14px}
+.meta b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:1px solid var(--ln);background:var(--bg);padding:9px 16px;border-radius:999px;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{background:#fff;border:1px solid var(--ln);border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative}
+.view img{width:100%;max-height:72vh;object-fit:contain;margin-inline:auto}
+.view .hint{position:absolute;right:10px;bottom:10px;background:rgba(27,25,22,.75);color:#fff;font-size:13px;padding:4px 10px;border-radius:4px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.thumbs button{border:0;padding:0;background:none;border-radius:3px;overflow:hidden;aspect-ratio:4/3}
+.thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.thumbs button:hover img{transform:scale(1.05)}
+ul.it{padding-left:1.1em;margin:0 0 1em}
+ul.it li{margin-bottom:4px}
+
+/* galería */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.gal figure{margin:0}
+.gal button{border:0;padding:0;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:var(--pl)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.04)}
+.gal figcaption{font-size:14px;color:var(--mut);padding-top:6px}
+
+/* salón */
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+.ev .big{border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.ev .big img{width:100%;height:100%;object-fit:cover}
+.evl{display:flex;flex-direction:column;gap:6px}
+.evl button{border:1px solid #4a443d;background:transparent;text-align:left;padding:12px 14px;border-radius:4px;min-height:48px;color:#efebe5}
+.evl button span{display:block;font-size:14px;color:#b3aca2}
+.evl button[aria-pressed=true]{background:var(--ad);border-color:var(--ad)}
+.evl button[aria-pressed=true] span{color:#f6e3da}
+
+/* áreas y presupuesto */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.row{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.row .tr{height:14px;background:var(--pl);border-radius:2px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--wd)}
+.row.on .tr i{background:var(--ad)}
+.row b{font-weight:600;white-space:nowrap}
+.fig{font-size:clamp(36px,5vw,60px);font-weight:500;line-height:1}
+.fig.a{color:var(--adk)}
+.bar{display:flex;height:56px;margin:24px 0 12px;border-radius:3px;overflow:hidden}
+.bar div{display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.lg{display:grid;gap:6px;font-size:15px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps div{border-top:3px solid var(--wd);padding-top:12px}
+.steps div.now{border-color:var(--ad)}
+.steps em{font-style:normal;font-size:13px;color:var(--adk);font-weight:600}
+.warn{border-left:4px solid var(--ad);padding:12px 16px;background:var(--pl);margin-top:24px}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.btn{display:inline-block;background:var(--ad);color:#fff;text-decoration:none;padding:12px 20px;border-radius:4px;min-height:44px}
+footer{padding:40px max(5vw,16px);background:#1b1916;color:#b3aca2;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+
+dialog{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(14,12,10,.96);color:#fff}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.lb header{display:flex;gap:8px;align-items:center;padding:10px 14px}
+.lb header p{margin:0 auto 0 4px;font-size:15px;color:#d4ccc1}
+.lb header button,.lb footer button{background:#2c2925;border:0;border-radius:4px;min-width:44px;min-height:44px;padding:0 12px;color:#fff;font-size:18px}
+.lb .sc{overflow:auto;display:grid;place-items:center}
+.lb .sc img{max-width:none;width:auto;max-height:100%;transition:width .2s}
+.lb .sc.z img{max-height:none;width:240%}
+.lb footer{display:flex;justify-content:center;gap:8px;padding:10px;background:none}
+
+@media(max-width:860px){
+ .exp{grid-template-columns:minmax(0,1fr)}
+ .bld{position:static;flex-direction:row-reverse;overflow-x:auto;gap:3px;padding-bottom:4px}
+ .bld .roof,.bld .gr{display:none}
+ .bld button,.bld button.s{flex:none;min-height:48px;flex-direction:column;align-items:flex-start;gap:0}
+ .bld button:hover,.bld button[aria-pressed=true]{transform:none}
+ .ev,.two,.loc{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,90px) minmax(0,1fr) auto}nav b{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones"><div class="w"><b>Curahuasi · AP-026</b>
+<div class="scroll"><a href="modelo.html" style="color:var(--adk);font-weight:600">Modelo 3D</a><a href="#recorrido">Recorrido</a><a href="#galeria">Imágenes</a><a href="#salon">Salón</a><a href="#areas">Áreas</a><a href="#presupuesto">Presupuesto</a><a href="#etapas">Etapas</a><a href="#pendientes">Pendientes</a><a href="#ubicacion">Ubicación</a></div></div></nav>
+
+<header class="hero">
+ <img src="img/r13.jpg" alt="Fachada principal del edificio sobre la calle Occoracca">
+ <div class="w">
+  <p>AP-ART Studio · Proyecto AP-026 · diciembre 2026</p>
+  <h1>Edificio de uso mixto en Curahuasi</h1>
+  <p>Proyecto para la Sra. Verónica Cruz Ojeda. Siete niveles con base de piedra: salón de eventos y cafetería abajo, vivienda arriba y un dúplex con mirador al valle.</p>
+  <div class="kp">
+   <div><strong>7 niveles</strong><span>+18.20 m al último piso</span></div>
+   <div><strong>1,094 m²</strong><span>de área útil</span></div>
+   <div><strong>241.50 m²</strong><span>de lote</span></div>
+   <div><strong>S/ 2.67 M</strong><span>costo referencial total</span></div>
+  </div>
+  <a class="btn" href="modelo.html" style="margin-top:28px">Explorar el modelo 3D</a>
+ </div>
+</header>
+
+<section class="band" id="recorrido"><div class="w">
+ <h2>Recorre el edificio piso por piso</h2>
+ <p class="lead">Elige un nivel en el edificio para ver su planta, su isometría y cómo se verá por dentro. Toca cualquier imagen para ampliarla.</p>
+ <div class="exp">
+  <div class="bld" id="bld" role="group" aria-label="Niveles del edificio"></div>
+  <div class="pane" id="pane" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band pl" id="galeria"><div class="w">
+ <h2>Cómo se vivirán los espacios</h2>
+ <div class="chips tabs" id="chips" role="group" aria-label="Filtrar imágenes"></div>
+ <div class="gal" id="gal"></div>
+ <p class="note" style="margin-top:16px">Imágenes referenciales generadas con IA a partir del modelo. El mobiliario y la decoración son sugerencias.</p>
+</div></section>
+
+<section class="band dk" id="salon"><div class="w">
+ <h2>Un mismo salón, muchos tipos de evento</h2>
+ <p class="lead" style="color:#b3aca2">135 m² en el primer nivel, con ingreso propio, cocina y servicios higiénicos. Elige una ambientación.</p>
+ <div class="ev">
+  <div class="big"><img id="evimg" src="img/e1.jpg" alt=""></div>
+  <div class="evl" id="evl" role="group" aria-label="Ambientaciones"></div>
+ </div>
+ <p class="note" style="margin-top:14px">Ambientaciones sugeridas sobre la misma arquitectura del salón. Imágenes referenciales generadas con IA.</p>
+</div></section>
+
+<section class="band" id="areas"><div class="w">
+ <h2>La mitad del edificio es vivienda</h2>
+ <div class="two">
+  <div>
+   <h3>Área útil por nivel</h3>
+   <div id="lvbars"></div>
+   <p class="note" style="margin-top:10px">Total 1,094.22 m². Toca un nivel para verlo en el recorrido.</p>
+  </div>
+  <div>
+   <h3>Área por uso</h3>
+   <div id="usebars"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band pl" id="presupuesto"><div class="w">
+ <h2>Cuánto cuesta y cuánto falta invertir</h2>
+ <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end">
+  <div><p class="fig">S/ 2,670,674</p><p>Costo total estimado del edificio</p></div>
+  <div><p class="fig a">S/ 2,118,862</p><p>Por invertir para terminarlo</p></div>
+ </div>
+ <div class="bar" id="bud"></div>
+ <div class="lg" id="budl"></div>
+ <p class="note" style="margin-top:20px">Precios referenciales de Apurímac a diciembre de 2026, con gastos generales (12 %), utilidad (8 %) e IGV (18 %). No incluyen terreno, licencias, estudios ni mobiliario. Los precios unitarios se validan con cotizaciones antes de contratar.</p>
+</div></section>
+
+<section class="band" id="etapas"><div class="w">
+ <h2>El edificio crece por etapas, y cada una queda segura</h2>
+ <div class="steps">
+  <div class="now"><em>En curso</em><h3>Terminar N1 y N2</h3><p>La obra gris del N1 ya está hecha. Falta la estructura del N2, las instalaciones y los acabados para abrir el salón y la cafetería.</p></div>
+  <div><em>Etapa 2</em><h3>Subir hasta N3–N4</h3><p>Losas, columnas y vigas según los planos de estructuras.</p></div>
+  <div><em>Etapa 3</em><h3>Refuerzo sísmico</h3><p>Al llegar a 3 o 4 pisos se aplica la propuesta B de la memoria de cálculo, antes de seguir subiendo.</p></div>
+  <div><em>Etapa 4</em><h3>N5 a N7 y techo</h3><p>Últimos niveles de vivienda, dúplex y techo metálico a dos aguas.</p></div>
+ </div>
+ <div class="warn">Los anclajes y arranques del refuerzo se dejan desde la primera etapa. Cada etapa que quede en uso debe cumplir la norma E.030; lo confirma el ingeniero estructural que firme el proyecto.</div>
+</div></section>
+
+<section class="band pl" id="pendientes"><div class="w">
+ <h2>Decisiones que necesitamos de usted</h2>
+ <div style="overflow-x:auto"><table>
+  <thead><tr><th>Tema</th><th>Qué hay que definir</th></tr></thead>
+  <tbody>
+   <tr><td>Licencia</td><td>Se tramita por etapas: primero el 1er y 2do nivel; los niveles 3 a 7 con un nuevo certificado de parámetros cuando se sanee el lote.</td></tr>
+   <tr><td>Certificado de parámetros</td><td>Cómo resolver el área libre (40 %), el estacionamiento (1 por lote) y el volado frontal sobre el alineamiento.</td></tr>
+   <tr><td>Volado de 1.80 m</td><td>Verificación por el ingeniero estructural.</td></tr>
+   <tr><td>Trámite</td><td>Firma de los ingenieros (la estructural, para la etapa de 5 pisos o más), adenda del estudio de suelos y factibilidades de servicios.</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="ubicacion"><div class="w loc">
+ <div>
+  <h2>Calle Occoracca, mirando al valle</h2>
+  <p>Lote 4, Mz. H1, Sector Ayaurco Bajo: 241.50 m² en Curahuasi, provincia de Abancay, Apurímac, rodeado por los cerros del valle del Apurímac. Las terrazas superiores se abren hacia las montañas.</p>
+  <p>13°32′23.7″ S · 72°41′55.2″ O</p>
+  <a class="btn" href="https://www.google.com/maps?q=-13.539910,-72.698663">Abrir en Google Maps</a>
+ </div>
+ <button class="view" data-src="img/modelo.jpg" data-cap="Vista del modelo 3D · piedra labrada en 1er y 2do nivel, color adobe desde el 3er nivel" style="border:0;padding:0"><img src="img/modelo.jpg" alt="Vista realista del modelo 3D del edificio"><span class="hint">Modelo 3D</span></button>
+</div></section>
+
+<footer><div class="w"><span>AP-ART Studio · Arq. Frank Arrieta · Proyecto AP-026 Curahuasi</span><span>Juego completo: 96 láminas de arquitectura, estructuras, instalaciones y diseño interior</span></div></footer>
+
+<dialog id="lb" aria-label="Imagen ampliada"><div class="lb">
+ <header><p id="lbcap"></p><button id="lbz" aria-label="Acercar o alejar">＋</button><button id="lbx" aria-label="Cerrar">✕</button></header>
+ <div class="sc" id="lbsc"><img id="lbimg" alt=""></div>
+ <footer><button id="lbp" aria-label="Anterior">‹</button><button id="lbn" aria-label="Siguiente">›</button></footer>
+</div></dialog>
+
+<script>
+{
+const R={r13:'Fachada principal sobre la calle Occoracca',r14:'Fachada desde la calle Occoracca',r15:'Fachada frontal',r16:'Basamento de piedra labrada',r01:'Salón de eventos hacia el fondo',r17:'Salón: escenario y barra',r19:'Salón: ingreso y columnas',r04:'Hall y escalera de viviendas',r05:'Cafetería: barra con vista al valle',r06:'Cafetería: mamparas hacia la calle',r07:'Departamento N3: sala',r08:'Departamento N4: sala-comedor',r11:'Departamento N4: dormitorio con balcón',r09:'Dúplex N6: zona social y escalera',r10:'Dúplex N7: terraza mirador',e1:'Boda',e2:'Quinceañero',e3:'Corporativo',e4:'Cumpleaños infantil',e5:'Fiesta andina',e6:'Graduación'};
+const L=[
+ {n:'N1',c:'+0.30',a:213.17,u:'Salón de eventos y hall de viviendas',d:['Salón de eventos de 135.5 m² con ingreso propio','Cocina, depósito y SS.HH., incluido uno accesible','Hall y escalera de viviendas independientes del salón'],r:['r01','r17','r19','r04'],l:'A-003',s:1},
+ {n:'N2',c:'+4.00',a:169.82,u:'Cafetería y departamento',d:['Cafetería o local comercial de 69.1 m² con vitrina a la calle','Barra alta junto al vidrio y vista al valle','Departamento con ingreso por la escalera de viviendas'],r:['r05','r06'],l:'A-004',s:1},
+ {n:'N3',c:'+6.90',a:168.06,u:'Departamentos y habitaciones',d:['Departamentos de 1 dormitorio con balcón de madera','Habitaciones con baño propio','Lavandería común'],r:['r07'],l:'A-005'},
+ {n:'N4',c:'+9.80',a:170.99,u:'Departamento con dos terrazas',d:['Sala-comedor de 64.6 m² con puertas corredizas a la terraza','Dormitorios con balcón','Dos terrazas'],r:['r08','r11'],l:'A-006'},
+ {n:'N5',c:'+12.70',a:153.87,u:'Dos unidades e ingreso del dúplex',d:['Departamento de 1 dormitorio','Unidad con sala-comedor, cocina abierta con isla y 2 dormitorios','Puerta propia del dúplex al pie de la escalera'],r:[],l:'A-007'},
+ {n:'N6',c:'+15.60',a:141.29,u:'Dúplex, nivel inferior',d:['Recibidor y sala-comedor-cocina','Dormitorio principal con baño y oficina','Terrazas hacia el valle'],r:['r09'],l:'A-008'},
+ {n:'N7',c:'+18.20',a:77.02,u:'Dúplex, terraza mirador',d:['Área social con cocina','Terraza mirador abierta en todo el perímetro','Techo metálico a dos aguas con acabado de madera'],r:['r10'],l:'A-009',t:1}
+];
+const U=[['Vivienda',566.8],['Comercio y servicios',250.2],['Circulación común',155.4],['Terrazas y jardineras',120.7]];
+const B=[['Ejecutado','obra gris del N1',551812,'#3b3631','#fff'],['Falta en N1–N2','estructura N2, instalaciones y acabados',646039,'#b98f5f','#1b1916'],['Niveles N3–N7','vivienda, dúplex y techo',1472823,'#a8563e','#fff']];
+const E=[['e1','Boda','arco floral y luces cálidas'],['e2','Quinceañero','pista de baile y torta'],['e3','Corporativo','conferencia y coffee break'],['e4','Cumpleaños infantil','juegos y dulces'],['e5','Fiesta andina','mesas largas y música'],['e6','Graduación','DJ y fondo para fotos']];
+const G=[['Fachada',['r13','r14','r15','r16']],['Salón',['r01','r17','r19']],['Hall y cafetería',['r04','r05','r06']],['Departamentos',['r07','r08','r11']],['Dúplex',['r09','r10']]];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('es-PE');
+let lv=0,mode='p';
+
+/* lightbox */
+let set=[],si=0;
+const lb=$('lb');
+function show(){const [s,c]=set[si];$('lbimg').src=s;$('lbimg').alt=c;$('lbcap').textContent=c;$('lbsc').classList.remove('z');$('lbz').textContent='＋';const m=set.length>1;$('lbp').hidden=!m;$('lbn').hidden=!m}
+function open(list,i){set=list;si=i;show();lb.showModal()}
+$('lbx').onclick=()=>lb.close();
+$('lbz').onclick=()=>{const z=$('lbsc').classList.toggle('z');$('lbz').textContent=z?'－':'＋'};
+$('lbp').onclick=()=>{si=(si-1+set.length)%set.length;show()};
+$('lbn').onclick=()=>{si=(si+1)%set.length;show()};
+lb.addEventListener('keydown',e=>{if(set.length>1&&e.key==='ArrowLeft')$('lbp').click();if(set.length>1&&e.key==='ArrowRight')$('lbn').click()});
+lb.addEventListener('click',e=>{if(e.target===$('lbsc'))lb.close()});
+
+/* edificio */
+$('bld').innerHTML='<div class="roof" aria-hidden="true"></div>'+L.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<button data-i="${i}" class="${x.s?'s':''}${x.t?' t':''}" aria-pressed="false"><span>${x.n}</span><small>${x.c}</small></button>`).join('')+'<div class="gr" aria-hidden="true"></div>';
+function pane(){
+ const x=L[lv],src=mode==='p'?`img/p${lv+1}.jpg`:`img/i${lv+1}.jpg`;
+ const cap=(mode==='p'?'Planta ':'Isometría ')+x.n+' · '+x.u;
+ $('pane').innerHTML=`<h3>${x.n} · ${x.u}</h3>
+ <div class="meta"><span>Nivel <b>${x.c} m</b></span><span>Área útil <b>${fmt(x.a)} m²</b></span><span>Lámina <b>${x.l}</b></span></div>
+ <ul class="it">${x.d.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <div class="tabs" role="group" aria-label="Tipo de vista"><button data-m="p" aria-pressed="${mode==='p'}">Planta</button><button data-m="i" aria-pressed="${mode==='i'}">Isometría</button></div>
+ <button class="view" id="vw" style="border:1px solid var(--ln);padding:0;width:100%"><img src="${src}" alt="${cap}"><span class="hint">Ampliar</span></button>
+ ${x.r.length?`<div class="thumbs">${x.r.map((k,j)=>`<button data-j="${j}" aria-label="${R[k]}"><img src="img/${k}.jpg" alt="${R[k]}" loading="lazy"></button>`).join('')}</div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>`:''}`;
+ $('vw').onclick=()=>open([[`img/p${lv+1}.jpg`,'Planta '+x.n+' · '+x.u],[`img/i${lv+1}.jpg`,'Isometría '+x.n+' · '+x.u]],mode==='p'?0:1);
+ $('pane').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;pane()});
+ $('pane').querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>open(x.r.map(k=>[`img/${k}.jpg`,R[k]]),+b.dataset.j));
+ $('bld').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===lv));
+ try{localStorage.setItem('ap026-nivel',lv)}catch(e){}
+}
+$('bld').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lv=+b.dataset.i;pane()}});
+try{const s=+localStorage.getItem('ap026-nivel');if(s>=0&&s<7)lv=s}catch(e){}
+pane();
+
+/* galería */
+let gf=-1;
+function gal(){
+ const ks=gf<0?G.flatMap(g=>g[1]):G[gf][1];
+ $('chips').innerHTML=[['Todas'],...G].map((g,i)=>`<button data-g="${i-1}" aria-pressed="${i-1===gf}">${g[0]}</button>`).join('');
+ $('gal').innerHTML=ks.map((k,j)=>`<figure><button data-j="${j}" aria-label="Ampliar: ${R[k]}"><img src="img/${k}.jpg" alt="${R[k]}" loading="lazy"></button><figcaption>${R[k]}</figcaption></figure>`).join('');
+ $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{gf=+b.dataset.g;gal()});
+ $('gal').querySelectorAll('button').forEach(b=>b.onclick=()=>open(ks.map(k=>[`img/${k}.jpg`,R[k]]),+b.dataset.j));
+}
+gal();
+
+/* salón */
+let ei=0;
+function ev(){
+ $('evl').innerHTML=E.map((e,i)=>`<button data-i="${i}" aria-pressed="${i===ei}">${e[1]}<span>${e[2]}</span></button>`).join('');
+ $('evimg').src=`img/${E[ei][0]}.jpg`;$('evimg').alt='Salón ambientado: '+E[ei][1];
+ $('evl').querySelectorAll('button').forEach(b=>b.onclick=()=>{ei=+b.dataset.i;ev()});
+}
+ev();
+$('evimg').parentElement.onclick=()=>open(E.map(e=>[`img/${e[0]}.jpg`,'Salón: '+e[1]]),ei);
+
+document.querySelector('#ubicacion .view').onclick=e=>{const b=e.currentTarget;open([[b.dataset.src,b.dataset.cap]],0)};
+
+/* áreas */
+const mx=Math.max(...L.map(x=>x.a));
+$('lvbars').innerHTML=L.map((x,i)=>`<div class="row" data-i="${i}" role="button" tabindex="0" style="cursor:pointer"><span>${x.n} · ${x.u.split(' ')[0]}</span><div class="tr"><i style="width:${x.a/mx*100}%"></i></div><b>${fmt(x.a)} m²</b></div>`).join('');
+$('lvbars').querySelectorAll('.row').forEach(r=>{const go=()=>{lv=+r.dataset.i;mode='p';pane();location.hash='recorrido'};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+const ut=U.reduce((s,u)=>s+u[1],0);
+$('usebars').innerHTML=U.map((u,i)=>`<div class="row${i===0?' on':''}"><span>${u[0]}</span><div class="tr"><i style="width:${u[1]/U[0][1]*100}%"></i></div><b>${Math.round(u[1]/ut*100)} %</b></div>`).join('')+`<p class="note" style="margin-top:10px">${U.map(u=>u[0]+' '+fmt(u[1])+' m²').join(' · ')}</p>`;
+
+/* presupuesto */
+const bt=B.reduce((s,b)=>s+b[2],0);
+$('bud').innerHTML=B.map(b=>`<div style="width:${b[2]/bt*100}%;background:${b[3]};color:${b[4]}">${Math.round(b[2]/bt*100)} %</div>`).join('');
+$('budl').innerHTML=B.map(b=>`<div><i style="background:${b[3]}"></i><b>${b[0]}</b> · S/ ${fmt(b[2])} <span class="note">(${b[1]})</span></div>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 3D Curahuasi</title>
+<meta name="claude:search" content="Visor 3D interactivo de un edificio de siete niveles. Se rota, acerca y desplaza el modelo, se corta piso por piso para ver los ambientes amoblados por dentro y se toca cualquier elemento para ver su categoría, tipo, nivel y material. Pantalla completa oscura con controles flotantes.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#1b1916;color:#efebe5;font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid #d98a6f;outline-offset:2px}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px max(16px,2vw);background:linear-gradient(#1b1916ee,#1b191600);pointer-events:none}
+.top>*{pointer-events:auto}
+.top h1{font-size:18px;font-weight:500;margin:0 auto 0 0}
+.top a{color:#d4ccc1;text-decoration:none;padding:10px 12px;border-radius:6px;background:#2c2925}
+.side{position:fixed;left:max(16px,2vw);top:64px;display:flex;flex-direction:column;gap:4px;max-height:calc(100% - 140px);overflow:auto}
+.side p{margin:6px 0 2px;font-size:13px;color:#b3aca2}
+.b{background:#2c2925e6;padding:8px 14px;border-radius:6px;min-height:40px;text-align:left;white-space:nowrap}
+.b[aria-pressed=true]{background:#a8563e;color:#fff}
+.bot{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px)}
+#info{position:fixed;right:max(16px,2vw);top:64px;width:min(320px,calc(100% - 32px));background:#2c2925f2;border-radius:8px;padding:14px 16px;display:none}
+#info.on{display:block}
+#info h2{font-size:17px;font-weight:600;margin:0 0 8px;padding-right:30px}
+#info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
+#info dt{color:#b3aca2}#info dd{margin:0;overflow-wrap:anywhere}
+#info button{position:absolute;right:8px;top:8px;width:36px;height:36px;background:none;font-size:18px}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#1b1916}
+#load .bar{width:min(320px,70vw);height:6px;background:#3a3530;border-radius:3px;overflow:hidden;margin:14px auto 8px}
+#load i{display:block;height:100%;width:0;background:#b98f5f}
+.hint{position:fixed;right:max(16px,2vw);bottom:70px;font-size:13px;color:#b3aca2;text-align:right}
+@media(max-width:700px){.side{flex-direction:row;top:auto;bottom:66px;left:0;right:0;padding:0 16px;overflow-x:auto;max-height:none}.side p{display:none}.hint{display:none}.top h1{font-size:16px}#info{top:auto;bottom:120px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Modelo 3D del edificio"></canvas>
+<div class="top"><h1>Edificio Curahuasi · modelo 3D</h1><a href="index.html" id="volver">Volver a la web</a></div>
+<div class="side" id="side" role="group" aria-label="Cortar por nivel"></div>
+<div class="bot" role="group" aria-label="Vistas">
+ <button class="b" data-v="iso">Isométrica</button><button class="b" data-v="fr">Fachada</button><button class="b" data-v="pl">Planta</button>
+ <button class="b" id="mob" aria-pressed="true">Mobiliario</button><button class="b" id="tch" aria-pressed="true">Techo</button>
+</div>
+<div class="hint">Arrastra para girar · rueda o pellizco para acercar · clic derecho o dos dedos para desplazar · toca un elemento para ver sus datos</div>
+<div id="info" aria-live="polite"><button id="ix" aria-label="Cerrar">✕</button><h2 id="it"></h2><dl id="id"></dl></div>
+<div id="load"><div><p style="margin:0">Cargando el modelo del edificio…</p><div class="bar"><i id="lb"></i></div><p id="lt" style="margin:0;font-size:13px;color:#b3aca2">0 MB</p></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color(0x24211e);
+const C=new THREE.PerspectiveCamera(40,1,0.1,2000);
+const O=new THREE.OrbitControls(C,cv);O.enableDamping=true;O.dampingFactor=.08;O.maxPolarAngle=Math.PI*.98;
+S.add(new THREE.HemisphereLight(0xfff6ea,0x4a4038,.95));
+const D=new THREE.DirectionalLight(0xffffff,.75);D.position.set(30,60,40);S.add(D);
+const D2=new THREE.DirectionalLight(0xffffff,.25);D2.position.set(-40,20,-30);S.add(D2);
+const cut=new THREE.Plane(new THREE.Vector3(0,-1,0),1e4);
+let model,els=[],lv=[],box=new THREE.Box3(),sel=null,cur=-1;
+const hl=new THREE.MeshBasicMaterial({color:0xd98a6f,transparent:true,opacity:.55,depthTest:true,clippingPlanes:[cut]});
+
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+async function getGLB(){
+ if(window.GLB_B64){const b=atob(window.GLB_B64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
+ const url=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'modelo.glb':'/_blob/f12035c091f63b85dd82a764433e62a6';
+ const r=await fetch(url);if(!r.ok)throw new Error('descarga '+r.status);const tot=15584868;
+ if(!r.body){$('lb').style.width='60%';return await r.arrayBuffer()}
+ const rd=r.body.getReader();const parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('lt').textContent=(got/1048576).toFixed(1)+' de '+(tot/1048576).toFixed(1)+' MB';$('lb').style.width=Math.min(100,got/tot*100)+'%'}
+ const u=new Uint8Array(got);let o=0;for(const p of parts){u.set(p,o);o+=p.length}return u.buffer;
+}
+
+function view(k){
+ const c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3()),r=Math.max(s.x,s.y,s.z);
+ O.target.copy(c);
+ if(k==='iso')C.position.set(c.x+r*.62,c.y+r*.42,c.z+r*.62);
+ if(k==='fr')C.position.set(c.x,c.y+r*.05,c.z+r*1.5);
+ if(k==='pl'){C.position.set(c.x,c.y+r*1.7,c.z+.01)}
+ C.lookAt(c);O.update();
+}
+
+function apply(){
+ const mob=$('mob').getAttribute('aria-pressed')==='true',tch=$('tch').getAttribute('aria-pressed')==='true';
+ const L=cur>=0?lv[cur]:null,top=L?(lv[cur+1]?lv[cur+1].z:1e4):1e4;
+ cut.constant=L?L.z+1.4:1e4;
+ for(const e of els){
+  let v=true;
+  if(!mob&&/Mobiliario|Vegetaci|Muebles|Luminarias|Aparatos sanit/.test(e.c))v=false;
+  if(L&&e.y0>=top-.05)v=false;
+  if(!tch&&!L&&e.y0>=(lv[lv.length-1]?.z??1e4)+1.2&&/Armaz|Cubierta|Techo|Pilares/.test(e.c))v=false;
+  e.o.visible=v;
+ }
+ document.querySelectorAll('#side .b').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
+}
+
+function pick(ev){
+ const r=cv.getBoundingClientRect(),m=new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
+ const rc=new THREE.Raycaster();rc.setFromCamera(m,C);
+ const hits=rc.intersectObjects(model.children,true).filter(h=>h.object.visible&&(!h.object.parent||h.object.parent.visible)&&h.point.y<=cut.constant);
+ if(sel){sel.forEach(x=>x.parent.remove(x));sel=null}
+ if(!hits.length){$('info').classList.remove('on');return}
+ const h=hits[0];let n=h.object;while(n.parent&&n.parent!==model)n=n.parent;
+ const u=n.userData||{};sel=[];
+ const ms=[];n.traverse(o=>{if(o.isMesh)ms.push(o)});
+ for(const o of ms){const k=new THREE.Mesh(o.geometry,hl);k.raycast=()=>{};o.add(k);sel.push(k)}
+ const mat=h.object.material?.name||'';
+ $('it').textContent=u.c||'Elemento';
+ const rows=[['Tipo',u.t],['Nivel',u.l],['Material',mat],['Id Revit',u.i]].filter(r=>r[1]!==undefined&&r[1]!=='');
+ $('id').innerHTML='';for(const [a,b] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;$('id').append(dt,dd)}
+ $('info').classList.add('on');
+}
+$('ix').onclick=()=>{$('info').classList.remove('on');if(sel){sel.forEach(x=>x.parent.remove(x));sel=null}};
+let down=null;
+cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5&&model)pick(e);down=null});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+['mob','tch'].forEach(id=>$(id).onclick=()=>{const b=$(id);b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');apply()});
+
+(async()=>{
+ try{
+  const buf=await getGLB();
+  new THREE.GLTFLoader().parse(buf,'',g=>{
+   model=g.scene;S.add(model);
+   const levels=(g.scene.userData.levels||g.parser.json.scenes[0].extras?.levels||[]);
+   lv=levels.filter(l=>/Nivel\s*\d/i.test(l.n)&&!/techo/i.test(l.n)).map(l=>({n:l.n.match(/\d/)[0],z:l.z})).sort((a,b)=>a.z-b.z).filter((l,i,a)=>a.findIndex(x=>x.n===l.n)===i);
+   model.traverse(o=>{if(o.isMesh){o.material.clippingPlanes=[cut];if(o.material.transparent)o.material.depthWrite=false}});
+   for(const n of model.children){const b=new THREE.Box3().setFromObject(n);els.push({o:n,c:n.userData.c||'',y0:b.min.y})}
+   box.makeEmpty();for(const e of els)if(/^Muros|Suelos|Pilares/.test(e.c))box.expandByObject(e.o);if(box.isEmpty())box.setFromObject(model);
+   $('side').innerHTML='<p>Cortar en</p><button class="b" data-i="-1">Todo el edificio</button>'+lv.map((l,i)=>`<button class="b" data-i="${i}">Nivel ${l.n}</button>`).reverse().join('');
+   $('side').querySelectorAll('.b').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;apply();if(cur>=0&&C.position.y<lv[cur].z+3)view('iso')});
+   apply();view('iso');$('load').remove();
+  },e=>{$('lt').textContent='No se pudo leer el modelo: '+e.message});
+ }catch(e){$('lt').textContent='No se pudo cargar el modelo: '+e.message}
+})();
+
+(function loop(){requestAnimationFrame(loop);O.update();R.render(S,C)})();
+}
+</script>
+</body>
+</html>
