@@ -134,14 +134,21 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 @media(max-width:860px){
  .exp{grid-template-columns:minmax(0,1fr)}
- .bld{position:static;flex-direction:row-reverse;overflow-x:auto;gap:3px;padding-bottom:4px}
+ .bld{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .bld button:nth-of-type(1){order:7}
+ .bld button:nth-of-type(2){order:6}
+ .bld button:nth-of-type(3){order:5}
+ .bld button:nth-of-type(4){order:4}
+ .bld button:nth-of-type(5){order:3}
+ .bld button:nth-of-type(6){order:2}
+ .bld button:nth-of-type(7){order:1}
  .bld .roof,.bld .gr{display:none}
- .bld button,.bld button.s{flex:none;min-height:48px;flex-direction:column;align-items:flex-start;gap:0}
+ .bld button,.bld button.s{min-height:52px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:8px 10px}
  .bld button:hover,.bld button[aria-pressed=true]{transform:none}
  .ev,.two,.loc{grid-template-columns:minmax(0,1fr)}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,90px) minmax(0,1fr) auto}nav b{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.row>span{grid-column:1/-1}.row .tr{grid-column:1}nav b{display:none}}
 </style>
 </head>
 <body>
@@ -337,7 +344,7 @@ document.querySelector('#ubicacion .view').onclick=e=>{const b=e.currentTarget;o
 
 /* áreas */
 const mx=Math.max(...L.map(x=>x.a));
-$('lvbars').innerHTML=L.map((x,i)=>`<div class="row" data-i="${i}" role="button" tabindex="0" style="cursor:pointer"><span>${x.n} · ${x.u.split(' ')[0]}</span><div class="tr"><i style="width:${x.a/mx*100}%"></i></div><b>${fmt(x.a)} m²</b></div>`).join('');
+$('lvbars').innerHTML=L.map((x,i)=>`<div class="row" data-i="${i}" role="button" tabindex="0" style="cursor:pointer"><span>${x.n} · ${x.u.split(/,| y | con | e /)[0]}</span><div class="tr"><i style="width:${x.a/mx*100}%"></i></div><b>${fmt(x.a)} m²</b></div>`).join('');
 $('lvbars').querySelectorAll('.row').forEach(r=>{const go=()=>{lv=+r.dataset.i;mode='p';pane();location.hash='recorrido'};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 const ut=U.reduce((s,u)=>s+u[1],0);
 $('usebars').innerHTML=U.map((u,i)=>`<div class="row${i===0?' on':''}"><span>${u[0]}</span><div class="tr"><i style="width:${u[1]/U[0][1]*100}%"></i></div><b>${Math.round(u[1]/ut*100)} %</b></div>`).join('')+`<p class="note" style="margin-top:10px">${U.map(u=>u[0]+' '+fmt(u[1])+' m²').join(' · ')}</p>`;
