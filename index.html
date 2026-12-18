@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171513);--ink:light-dark(#1b1916,#efebe5);--mut:light-dark(#5e5850,#b3aca2);--pl:light-dark(#efece7,#221f1c);--ln:light-dark(#dcd7cf,#3a3530);--ad:#a8563e;--adk:light-dark(#8e4630,#d98a6f);--st:#3b3631;--wd:#b98f5f}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1b1916;--mut:#5e5850;--pl:#efece7;--ln:#dcd7cf;--ad:#a8563e;--adk:#8e4630;--st:#3b3631;--wd:#b98f5f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171513;--ink:#efebe5;--mut:#b3aca2;--pl:#221f1c;--ln:#3a3530;--adk:#d98a6f}}
+:root[data-theme=dark]{--bg:#171513;--ink:#efebe5;--mut:#b3aca2;--pl:#221f1c;--ln:#3a3530;--adk:#d98a6f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -30,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dk .note{color:#b3aca2}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut)}
 
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
 nav .w{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none;height:56px}
 nav b{font-weight:600;white-space:nowrap}
 nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
@@ -75,6 +77,7 @@ nav .scroll a:hover{color:var(--ink);background:var(--pl)}
 ul.it{padding-left:1.1em;margin:0 0 1em}
 ul.it li{margin-bottom:4px}
 
+try{
 /* galería */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
@@ -84,6 +87,8 @@ ul.it li{margin-bottom:4px}
 .gal button:hover img{transform:scale(1.04)}
 .gal figcaption{font-size:14px;color:var(--mut);padding-top:6px}
 
+}catch(e){console.error(e)}
+try{
 /* salón */
 .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
 .ev .big{border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:#000}
@@ -290,7 +295,8 @@ let lv=0,mode='p';
 let set=[],si=0;
 const lb=$('lb');
 function show(){const [s,c]=set[si];$('lbimg').src=s;$('lbimg').alt=c;$('lbcap').textContent=c;$('lbsc').classList.remove('z');$('lbz').textContent='＋';const m=set.length>1;$('lbp').hidden=!m;$('lbn').hidden=!m}
-function open(list,i){set=list;si=i;show();lb.showModal()}
+function open(list,i){set=list;si=i;show();if(lb.showModal){try{lb.showModal();return}catch(e){}}lb.setAttribute('open','');lb.style.cssText='position:fixed;inset:0;z-index:99;display:block'}
+if(!lb.showModal){lb.close=()=>{lb.removeAttribute('open');lb.style.display='none'}}
 $('lbx').onclick=()=>lb.close();
 $('lbz').onclick=()=>{const z=$('lbsc').classList.toggle('z');$('lbz').textContent=z?'－':'＋'};
 $('lbp').onclick=()=>{si=(si-1+set.length)%set.length;show()};
@@ -319,10 +325,11 @@ $('bld').addEventListener('click',e=>{const b=e.target.closest('button');if(b){l
 try{const s=+localStorage.getItem('ap026-nivel');if(s>=0&&s<7)lv=s}catch(e){}
 pane();
 
+try{
 /* galería */
 let gf=-1;
 function gal(){
- const ks=gf<0?G.flatMap(g=>g[1]):G[gf][1];
+ const ks=gf<0?G.reduce((a,g)=>a.concat(g[1]),[]):G[gf][1];
  $('chips').innerHTML=[['Todas'],...G].map((g,i)=>`<button data-g="${i-1}" aria-pressed="${i-1===gf}">${g[0]}</button>`).join('');
  $('gal').innerHTML=ks.map((k,j)=>`<figure><button data-j="${j}" aria-label="Ampliar: ${R[k]}"><img src="img/${k}.jpg" alt="${R[k]}" loading="lazy"></button><figcaption>${R[k]}</figcaption></figure>`).join('');
  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{gf=+b.dataset.g;gal()});
@@ -330,6 +337,8 @@ function gal(){
 }
 gal();
 
+}catch(e){console.error(e)}
+try{
 /* salón */
 let ei=0;
 function ev(){
@@ -342,6 +351,8 @@ $('evimg').parentElement.onclick=()=>open(E.map(e=>[`img/${e[0]}.jpg`,'Salón: '
 
 document.querySelector('#ubicacion .view').onclick=e=>{const b=e.currentTarget;open([[b.dataset.src,b.dataset.cap]],0)};
 
+}catch(e){console.error(e)}
+try{
 /* áreas */
 const mx=Math.max(...L.map(x=>x.a));
 $('lvbars').innerHTML=L.map((x,i)=>`<div class="row" data-i="${i}" role="button" tabindex="0" style="cursor:pointer"><span>${x.n} · ${x.u.split(/,| y | con | e /)[0]}</span><div class="tr"><i style="width:${x.a/mx*100}%"></i></div><b>${fmt(x.a)} m²</b></div>`).join('');
@@ -349,10 +360,13 @@ $('lvbars').querySelectorAll('.row').forEach(r=>{const go=()=>{lv=+r.dataset.i;m
 const ut=U.reduce((s,u)=>s+u[1],0);
 $('usebars').innerHTML=U.map((u,i)=>`<div class="row${i===0?' on':''}"><span>${u[0]}</span><div class="tr"><i style="width:${u[1]/U[0][1]*100}%"></i></div><b>${Math.round(u[1]/ut*100)} %</b></div>`).join('')+`<p class="note" style="margin-top:10px">${U.map(u=>u[0]+' '+fmt(u[1])+' m²').join(' · ')}</p>`;
 
+}catch(e){console.error(e)}
+try{
 /* presupuesto */
 const bt=B.reduce((s,b)=>s+b[2],0);
 $('bud').innerHTML=B.map(b=>`<div style="width:${b[2]/bt*100}%;background:${b[3]};color:${b[4]}">${Math.round(b[2]/bt*100)} %</div>`).join('');
 $('budl').innerHTML=B.map(b=>`<div><i style="background:${b[3]}"></i><b>${b[0]}</b> · S/ ${fmt(b[2])} <span class="note">(${b[1]})</span></div>`).join('');
+}catch(e){console.error(e)}
 }
 </script>
 </body>
