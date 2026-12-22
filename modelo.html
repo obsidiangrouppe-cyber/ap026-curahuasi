@@ -33,12 +33,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #load .bar{width:min(320px,70vw);height:6px;background:#3a3530;border-radius:3px;overflow:hidden;margin:14px auto 8px}
 #load i{display:block;height:100%;width:0;background:#b98f5f}
 .hint{position:fixed;right:max(16px,2vw);bottom:70px;font-size:13px;color:#b3aca2;text-align:right}
-@media(max-width:700px){.side{flex-direction:row;top:auto;bottom:66px;left:0;right:0;padding:0 16px;overflow-x:auto;max-height:none}.side p{display:none}.hint{display:none}.top h1{font-size:16px}#info{top:auto;bottom:120px}}
+@media(max-width:700px){.side{flex-direction:row;top:auto;bottom:66px;left:0;right:0;padding:0 16px;overflow-x:auto;max-height:none}.side p{display:none}.side .b{flex:none}.hint{display:none}.top{gap:6px;padding:10px 12px}.top h1{font-size:14px;line-height:1.25}.top a,.top .b{padding:8px 10px;font-size:14px;white-space:nowrap;flex:none}.bot{left:0;right:0;transform:none;flex-wrap:nowrap;justify-content:safe center;gap:4px;max-width:none;padding:0 12px;overflow-x:auto}.bot .b{flex:none;padding:8px 9px;font-size:13px}#info{top:auto;bottom:120px}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Modelo 3D del edificio"></canvas>
-<div class="top"><h1>Edificio Curahuasi · modelo 3D</h1><a href="index.html" id="volver">Volver a la web</a></div>
+<div class="top"><h1>Edificio Curahuasi · modelo 3D</h1><button class="b" id="compartir" type="button">Compartir</button><a href="index.html" id="volver">Volver a la web</a></div>
 <div class="side" id="side" role="group" aria-label="Cortar por nivel"></div>
 <div class="bot" role="group" aria-label="Vistas">
  <button class="b" data-v="iso">Isométrica</button><button class="b" data-v="fr">Fachada</button><button class="b" data-v="pl">Planta</button>
@@ -146,5 +146,6 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v)
 (function loop(){requestAnimationFrame(loop);O.update();R.render(S,C)})();
 }
 </script>
+<script src="visitas.js"></script>
 </body>
 </html>
