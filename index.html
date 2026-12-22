@@ -40,8 +40,8 @@ nav .scroll a{flex:none;text-decoration:none;padding:8px 12px;border-radius:6px;
 nav .scroll a:hover{color:var(--ink);background:var(--pl)}
 
 .hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,15,12,.88),rgba(18,15,12,.25) 55%,rgba(18,15,12,0))}
+.hero img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(0deg,rgba(18,15,12,.88),rgba(18,15,12,.25) 55%,rgba(18,15,12,0))}
 .hero .w{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(32px,5vw,64px)}
 .hero h1{font-size:clamp(40px,6.5vw,84px);max-width:13ch}
 .hero p{color:#e6dfd6;font-size:clamp(16px,1.6vw,19px)}
@@ -54,12 +54,12 @@ nav .scroll a:hover{color:var(--ink);background:var(--pl)}
 .exp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:28px}
 .bld{display:flex;flex-direction:column;gap:3px;position:sticky;top:76px}
 .bld .roof{height:46px;background:var(--st);clip-path:polygon(0 100%,50% 0,100% 100%);margin:0 -8px}
-.bld button{border:0;text-align:left;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;background:#c7a48a;color:#2a1d15;border-radius:2px;transition:transform .15s}
-.bld button.s{background:repeating-linear-gradient(0deg,#7b7268 0 14px,#6d655c 14px 15px),#7b7268;color:#fff;min-height:58px}
-.bld button.t{background:#8a7a68;color:#fff}
-.bld button:hover{transform:translateX(4px)}
-.bld button[aria-pressed=true]{background:var(--ad);color:#fff;transform:translateX(8px)}
-.bld button small{font-size:13px;opacity:.85}
+.bld a{text-decoration:none;text-align:left;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;background:#c7a48a;color:#2a1d15;border-radius:2px;transition:transform .15s}
+.bld a.s{background:repeating-linear-gradient(0deg,#7b7268 0 14px,#6d655c 14px 15px),#7b7268;color:#fff;min-height:58px}
+.bld a.t{background:#8a7a68;color:#fff}
+.bld a:hover{transform:translateX(4px)}
+.bld a[aria-current]{background:var(--ad);color:#fff;transform:translateX(8px)}
+.bld a small{font-size:13px;opacity:.85}
 .bld .gr{height:6px;background:var(--st);margin:0 -14px}
 .pane h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--mut);font-size:15px;margin-bottom:14px}
@@ -67,34 +67,47 @@ nav .scroll a:hover{color:var(--ink);background:var(--pl)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .tabs button{border:1px solid var(--ln);background:var(--bg);padding:9px 16px;border-radius:999px;min-height:44px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.view{background:#fff;border:1px solid var(--ln);border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative}
+.view{display:block;background:#fff;border:1px solid var(--ln);border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative}
 .view img{width:100%;max-height:72vh;object-fit:contain;margin-inline:auto}
 .view .hint{position:absolute;right:10px;bottom:10px;background:rgba(27,25,22,.75);color:#fff;font-size:13px;padding:4px 10px;border-radius:4px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
-.thumbs button{border:0;padding:0;background:none;border-radius:3px;overflow:hidden;aspect-ratio:4/3}
+.thumbs a{display:block;border-radius:3px;overflow:hidden;aspect-ratio:4/3}
 .thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.thumbs button:hover img{transform:scale(1.05)}
+.thumbs a:hover img{transform:scale(1.05)}
 ul.it{padding-left:1.1em;margin:0 0 1em}
 ul.it li{margin-bottom:4px}
+
+a.row{text-decoration:none}
+.jsonly{display:none}
+.lvl{margin-bottom:40px;scroll-margin-top:72px}
+.lvl .view+.view{margin-top:10px}
+.js .jsonly{display:flex}
+.js .lvl{display:none;margin-bottom:0}
+.js .lvl.on{display:block}
+.js .vi,.js .iso .vp{display:none}
+.js .iso .vi{display:block}
+.js .lvl .view{margin-top:0}
+figure[hidden]{display:none}
+@supports not (aspect-ratio:1){.gal img,.ev .big img{height:auto}.thumbs a{height:120px}}
 
 /* galería */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
 .gal figure{margin:0}
-.gal button{border:0;padding:0;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:var(--pl)}
+.gal a{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:var(--pl)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.gal button:hover img{transform:scale(1.04)}
+.gal a:hover img{transform:scale(1.04)}
 .gal figcaption{font-size:14px;color:var(--mut);padding-top:6px}
 
 /* salón */
 .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
-.ev .big{border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.ev .big{display:block;border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:#000}
 .ev .big img{width:100%;height:100%;object-fit:cover}
 .evl{display:flex;flex-direction:column;gap:6px}
-.evl button{border:1px solid #4a443d;background:transparent;text-align:left;padding:12px 14px;border-radius:4px;min-height:48px;color:#efebe5}
-.evl button span{display:block;font-size:14px;color:#b3aca2}
-.evl button[aria-pressed=true]{background:var(--ad);border-color:var(--ad)}
-.evl button[aria-pressed=true] span{color:#f6e3da}
+.evl a{display:block;text-decoration:none;border:1px solid #4a443d;background:transparent;text-align:left;padding:12px 14px;border-radius:4px;min-height:48px;color:#efebe5}
+.evl a span{display:block;font-size:14px;color:#b3aca2}
+.evl a[aria-current]{background:var(--ad);border-color:var(--ad)}
+.evl a[aria-current] span{color:#f6e3da}
 
 /* áreas y presupuesto */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
@@ -124,8 +137,8 @@ th{font-weight:600;font-size:14px;color:var(--mut)}
 footer{padding:40px max(5vw,16px);background:#1b1916;color:#b3aca2;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 
-dialog,dialog[open],dialog#lb:modal{border:0;padding:0;margin:0;inset:0;max-width:none;max-height:none;width:100%;height:100%;background:rgba(14,12,10,.96);color:#fff}
-dialog::backdrop{background:rgba(0,0,0,.6)}
+#lb{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99;background:rgba(14,12,10,.96);color:#fff}
+#lb[hidden]{display:none}
 .lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
 .lb header{display:flex;gap:8px;align-items:center;padding:10px 14px}
 .lb header p{margin:0 auto 0 4px;font-size:15px;color:#d4ccc1}
@@ -138,16 +151,16 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(max-width:860px){
  .exp{grid-template-columns:minmax(0,1fr)}
  .bld{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
- .bld button:nth-of-type(1){order:7}
- .bld button:nth-of-type(2){order:6}
- .bld button:nth-of-type(3){order:5}
- .bld button:nth-of-type(4){order:4}
- .bld button:nth-of-type(5){order:3}
- .bld button:nth-of-type(6){order:2}
- .bld button:nth-of-type(7){order:1}
+ .bld a:nth-of-type(1){order:7}
+ .bld a:nth-of-type(2){order:6}
+ .bld a:nth-of-type(3){order:5}
+ .bld a:nth-of-type(4){order:4}
+ .bld a:nth-of-type(5){order:3}
+ .bld a:nth-of-type(6){order:2}
+ .bld a:nth-of-type(7){order:1}
  .bld .roof,.bld .gr{display:none}
- .bld button,.bld button.s{min-height:52px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:8px 10px}
- .bld button:hover,.bld button[aria-pressed=true]{transform:none}
+ .bld a,.bld a.s{min-height:52px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:8px 10px}
+ .bld a:hover,.bld a[aria-current]{transform:none}
  .ev,.two,.loc{grid-template-columns:minmax(0,1fr)}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -179,15 +192,95 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
  <h2>Recorre el edificio piso por piso</h2>
  <p class="lead">Elige un nivel en el edificio para ver su planta, su isometría y cómo se verá por dentro. Toca cualquier imagen para ampliarla.</p>
  <div class="exp">
-  <div class="bld" id="bld" role="group" aria-label="Niveles del edificio"></div>
-  <div class="pane" id="pane" aria-live="polite"></div>
+  <div class="bld" id="bld" role="group" aria-label="Niveles del edificio"><div class="roof" aria-hidden="true"></div><a href="#n7" data-i="6" class="t"><span>N7</span><small>+18.20</small></a><a href="#n6" data-i="5" class=""><span>N6</span><small>+15.60</small></a><a href="#n5" data-i="4" class=""><span>N5</span><small>+12.70</small></a><a href="#n4" data-i="3" class=""><span>N4</span><small>+9.80</small></a><a href="#n3" data-i="2" class=""><span>N3</span><small>+6.90</small></a><a href="#n2" data-i="1" class="s"><span>N2</span><small>+4.00</small></a><a href="#n1" data-i="0" class="s"><span>N1</span><small>+0.30</small></a><div class="gr" aria-hidden="true"></div></div>
+  <div class="pane" id="pane">
+<article class="lvl" id="n1">
+<h3>N1 · Salón de eventos y hall de viviendas</h3>
+<div class="meta"><span>Nivel <b>+0.30 m</b></span><span>Área útil <b>213.17 m²</b></span><span>Lámina <b>A-003</b></span></div>
+<ul class="it"><li>Salón de eventos de 135.5 m² con ingreso propio</li><li>Cocina, depósito y SS.HH., incluido uno accesible</li><li>Hall y escalera de viviendas independientes del salón</li></ul>
+<div class="tabs jsonly" role="group" aria-label="Tipo de vista"><button type="button" data-m="p">Planta</button><button type="button" data-m="i">Isometría</button></div>
+<a class="z view vp" href="img/p1.jpg" data-set="n1" data-cap="Planta N1 · Salón de eventos y hall de viviendas"><img src="img/p1.jpg" alt="Planta N1 · Salón de eventos y hall de viviendas" loading="lazy"><span class="hint">Ampliar</span></a>
+<a class="z view vi" href="img/i1.jpg" data-set="n1" data-cap="Isometría N1 · Salón de eventos y hall de viviendas"><img src="img/i1.jpg" alt="Isometría N1 · Salón de eventos y hall de viviendas" loading="lazy"><span class="hint">Ampliar</span></a>
+<div class="thumbs"><a class="z " href="img/r01.jpg" data-set="t1" data-cap="Salón de eventos hacia el fondo"><img src="img/r01.jpg" alt="Salón de eventos hacia el fondo" loading="lazy"></a><a class="z " href="img/r17.jpg" data-set="t1" data-cap="Salón: escenario y barra"><img src="img/r17.jpg" alt="Salón: escenario y barra" loading="lazy"></a><a class="z " href="img/r19.jpg" data-set="t1" data-cap="Salón: ingreso y columnas"><img src="img/r19.jpg" alt="Salón: ingreso y columnas" loading="lazy"></a><a class="z " href="img/r04.jpg" data-set="t1" data-cap="Hall y escalera de viviendas"><img src="img/r04.jpg" alt="Hall y escalera de viviendas" loading="lazy"></a></div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>
+</article>
+<article class="lvl" id="n2">
+<h3>N2 · Cafetería y departamento</h3>
+<div class="meta"><span>Nivel <b>+4.00 m</b></span><span>Área útil <b>169.82 m²</b></span><span>Lámina <b>A-004</b></span></div>
+<ul class="it"><li>Cafetería o local comercial de 69.1 m² con vitrina a la calle</li><li>Barra alta junto al vidrio y vista al valle</li><li>Departamento con ingreso por la escalera de viviendas</li></ul>
+<div class="tabs jsonly" role="group" aria-label="Tipo de vista"><button type="button" data-m="p">Planta</button><button type="button" data-m="i">Isometría</button></div>
+<a class="z view vp" href="img/p2.jpg" data-set="n2" data-cap="Planta N2 · Cafetería y departamento"><img src="img/p2.jpg" alt="Planta N2 · Cafetería y departamento" loading="lazy"><span class="hint">Ampliar</span></a>
+<a class="z view vi" href="img/i2.jpg" data-set="n2" data-cap="Isometría N2 · Cafetería y departamento"><img src="img/i2.jpg" alt="Isometría N2 · Cafetería y departamento" loading="lazy"><span class="hint">Ampliar</span></a>
+<div class="thumbs"><a class="z " href="img/r05.jpg" data-set="t2" data-cap="Cafetería: barra con vista al valle"><img src="img/r05.jpg" alt="Cafetería: barra con vista al valle" loading="lazy"></a><a class="z " href="img/r06.jpg" data-set="t2" data-cap="Cafetería: mamparas hacia la calle"><img src="img/r06.jpg" alt="Cafetería: mamparas hacia la calle" loading="lazy"></a></div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>
+</article>
+<article class="lvl" id="n3">
+<h3>N3 · Departamentos y habitaciones</h3>
+<div class="meta"><span>Nivel <b>+6.90 m</b></span><span>Área útil <b>168.06 m²</b></span><span>Lámina <b>A-005</b></span></div>
+<ul class="it"><li>Departamentos de 1 dormitorio con balcón de madera</li><li>Habitaciones con baño propio</li><li>Lavandería común</li></ul>
+<div class="tabs jsonly" role="group" aria-label="Tipo de vista"><button type="button" data-m="p">Planta</button><button type="button" data-m="i">Isometría</button></div>
+<a class="z view vp" href="img/p3.jpg" data-set="n3" data-cap="Planta N3 · Departamentos y habitaciones"><img src="img/p3.jpg" alt="Planta N3 · Departamentos y habitaciones" loading="lazy"><span class="hint">Ampliar</span></a>
+<a class="z view vi" href="img/i3.jpg" data-set="n3" data-cap="Isometría N3 · Departamentos y habitaciones"><img src="img/i3.jpg" alt="Isometría N3 · Departamentos y habitaciones" loading="lazy"><span class="hint">Ampliar</span></a>
+<div class="thumbs"><a class="z " href="img/r07.jpg" data-set="t3" data-cap="Departamento N3: sala"><img src="img/r07.jpg" alt="Departamento N3: sala" loading="lazy"></a></div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>
+</article>
+<article class="lvl" id="n4">
+<h3>N4 · Departamento con dos terrazas</h3>
+<div class="meta"><span>Nivel <b>+9.80 m</b></span><span>Área útil <b>170.99 m²</b></span><span>Lámina <b>A-006</b></span></div>
+<ul class="it"><li>Sala-comedor de 64.6 m² con puertas corredizas a la terraza</li><li>Dormitorios con balcón</li><li>Dos terrazas</li></ul>
+<div class="tabs jsonly" role="group" aria-label="Tipo de vista"><button type="button" data-m="p">Planta</button><button type="button" data-m="i">Isometría</button></div>
+<a class="z view vp" href="img/p4.jpg" data-set="n4" data-cap="Planta N4 · Departamento con dos terrazas"><img src="img/p4.jpg" alt="Planta N4 · Departamento con dos terrazas" loading="lazy"><span class="hint">Ampliar</span></a>
+<a class="z view vi" href="img/i4.jpg" data-set="n4" data-cap="Isometría N4 · Departamento con dos terrazas"><img src="img/i4.jpg" alt="Isometría N4 · Departamento con dos terrazas" loading="lazy"><span class="hint">Ampliar</span></a>
+<div class="thumbs"><a class="z " href="img/r08.jpg" data-set="t4" data-cap="Departamento N4: sala-comedor"><img src="img/r08.jpg" alt="Departamento N4: sala-comedor" loading="lazy"></a><a class="z " href="img/r11.jpg" data-set="t4" data-cap="Departamento N4: dormitorio con balcón"><img src="img/r11.jpg" alt="Departamento N4: dormitorio con balcón" loading="lazy"></a></div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>
+</article>
+<article class="lvl" id="n5">
+<h3>N5 · Dos unidades e ingreso del dúplex</h3>
+<div class="meta"><span>Nivel <b>+12.70 m</b></span><span>Área útil <b>153.87 m²</b></span><span>Lámina <b>A-007</b></span></div>
+<ul class="it"><li>Departamento de 1 dormitorio</li><li>Unidad con sala-comedor, cocina abierta con isla y 2 dormitorios</li><li>Puerta propia del dúplex al pie de la escalera</li></ul>
+<div class="tabs jsonly" role="group" aria-label="Tipo de vista"><button type="button" data-m="p">Planta</button><button type="button" data-m="i">Isometría</button></div>
+<a class="z view vp" href="img/p5.jpg" data-set="n5" data-cap="Planta N5 · Dos unidades e ingreso del dúplex"><img src="img/p5.jpg" alt="Planta N5 · Dos unidades e ingreso del dúplex" loading="lazy"><span class="hint">Ampliar</span></a>
+<a class="z view vi" href="img/i5.jpg" data-set="n5" data-cap="Isometría N5 · Dos unidades e ingreso del dúplex"><img src="img/i5.jpg" alt="Isometría N5 · Dos unidades e ingreso del dúplex" loading="lazy"><span class="hint">Ampliar</span></a>
+
+</article>
+<article class="lvl" id="n6">
+<h3>N6 · Dúplex, nivel inferior</h3>
+<div class="meta"><span>Nivel <b>+15.60 m</b></span><span>Área útil <b>141.29 m²</b></span><span>Lámina <b>A-008</b></span></div>
+<ul class="it"><li>Recibidor y sala-comedor-cocina</li><li>Dormitorio principal con baño y oficina</li><li>Terrazas hacia el valle</li></ul>
+<div class="tabs jsonly" role="group" aria-label="Tipo de vista"><button type="button" data-m="p">Planta</button><button type="button" data-m="i">Isometría</button></div>
+<a class="z view vp" href="img/p6.jpg" data-set="n6" data-cap="Planta N6 · Dúplex, nivel inferior"><img src="img/p6.jpg" alt="Planta N6 · Dúplex, nivel inferior" loading="lazy"><span class="hint">Ampliar</span></a>
+<a class="z view vi" href="img/i6.jpg" data-set="n6" data-cap="Isometría N6 · Dúplex, nivel inferior"><img src="img/i6.jpg" alt="Isometría N6 · Dúplex, nivel inferior" loading="lazy"><span class="hint">Ampliar</span></a>
+<div class="thumbs"><a class="z " href="img/r09.jpg" data-set="t6" data-cap="Dúplex N6: zona social y escalera"><img src="img/r09.jpg" alt="Dúplex N6: zona social y escalera" loading="lazy"></a></div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>
+</article>
+<article class="lvl" id="n7">
+<h3>N7 · Dúplex, terraza mirador</h3>
+<div class="meta"><span>Nivel <b>+18.20 m</b></span><span>Área útil <b>77.02 m²</b></span><span>Lámina <b>A-009</b></span></div>
+<ul class="it"><li>Área social con cocina</li><li>Terraza mirador abierta en todo el perímetro</li><li>Techo metálico a dos aguas con acabado de madera</li></ul>
+<div class="tabs jsonly" role="group" aria-label="Tipo de vista"><button type="button" data-m="p">Planta</button><button type="button" data-m="i">Isometría</button></div>
+<a class="z view vp" href="img/p7.jpg" data-set="n7" data-cap="Planta N7 · Dúplex, terraza mirador"><img src="img/p7.jpg" alt="Planta N7 · Dúplex, terraza mirador" loading="lazy"><span class="hint">Ampliar</span></a>
+<a class="z view vi" href="img/i7.jpg" data-set="n7" data-cap="Isometría N7 · Dúplex, terraza mirador"><img src="img/i7.jpg" alt="Isometría N7 · Dúplex, terraza mirador" loading="lazy"><span class="hint">Ampliar</span></a>
+<div class="thumbs"><a class="z " href="img/r10.jpg" data-set="t7" data-cap="Dúplex N7: terraza mirador"><img src="img/r10.jpg" alt="Dúplex N7: terraza mirador" loading="lazy"></a></div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>
+</article>
+</div>
  </div>
 </div></section>
 
 <section class="band pl" id="galeria"><div class="w">
  <h2>Cómo se vivirán los espacios</h2>
- <div class="chips tabs" id="chips" role="group" aria-label="Filtrar imágenes"></div>
- <div class="gal" id="gal"></div>
+ <div class="chips tabs jsonly" id="chips" role="group" aria-label="Filtrar imágenes"><button type="button" data-g="-1" aria-pressed="true">Todas</button><button type="button" data-g="0" aria-pressed="false">Fachada</button><button type="button" data-g="1" aria-pressed="false">Salón</button><button type="button" data-g="2" aria-pressed="false">Hall y cafetería</button><button type="button" data-g="3" aria-pressed="false">Departamentos</button><button type="button" data-g="4" aria-pressed="false">Dúplex</button></div>
+ <div class="gal" id="gal">
+<figure data-g="0"><a class="z " href="img/r13.jpg" data-set="gal" data-cap="Fachada principal sobre la calle Occoracca"><img src="img/r13.jpg" alt="Fachada principal sobre la calle Occoracca" loading="lazy"></a><figcaption>Fachada principal sobre la calle Occoracca</figcaption></figure>
+<figure data-g="0"><a class="z " href="img/r14.jpg" data-set="gal" data-cap="Fachada desde la calle Occoracca"><img src="img/r14.jpg" alt="Fachada desde la calle Occoracca" loading="lazy"></a><figcaption>Fachada desde la calle Occoracca</figcaption></figure>
+<figure data-g="0"><a class="z " href="img/r15.jpg" data-set="gal" data-cap="Fachada frontal"><img src="img/r15.jpg" alt="Fachada frontal" loading="lazy"></a><figcaption>Fachada frontal</figcaption></figure>
+<figure data-g="0"><a class="z " href="img/r16.jpg" data-set="gal" data-cap="Basamento de piedra labrada"><img src="img/r16.jpg" alt="Basamento de piedra labrada" loading="lazy"></a><figcaption>Basamento de piedra labrada</figcaption></figure>
+<figure data-g="1"><a class="z " href="img/r01.jpg" data-set="gal" data-cap="Salón de eventos hacia el fondo"><img src="img/r01.jpg" alt="Salón de eventos hacia el fondo" loading="lazy"></a><figcaption>Salón de eventos hacia el fondo</figcaption></figure>
+<figure data-g="1"><a class="z " href="img/r17.jpg" data-set="gal" data-cap="Salón: escenario y barra"><img src="img/r17.jpg" alt="Salón: escenario y barra" loading="lazy"></a><figcaption>Salón: escenario y barra</figcaption></figure>
+<figure data-g="1"><a class="z " href="img/r19.jpg" data-set="gal" data-cap="Salón: ingreso y columnas"><img src="img/r19.jpg" alt="Salón: ingreso y columnas" loading="lazy"></a><figcaption>Salón: ingreso y columnas</figcaption></figure>
+<figure data-g="2"><a class="z " href="img/r04.jpg" data-set="gal" data-cap="Hall y escalera de viviendas"><img src="img/r04.jpg" alt="Hall y escalera de viviendas" loading="lazy"></a><figcaption>Hall y escalera de viviendas</figcaption></figure>
+<figure data-g="2"><a class="z " href="img/r05.jpg" data-set="gal" data-cap="Cafetería: barra con vista al valle"><img src="img/r05.jpg" alt="Cafetería: barra con vista al valle" loading="lazy"></a><figcaption>Cafetería: barra con vista al valle</figcaption></figure>
+<figure data-g="2"><a class="z " href="img/r06.jpg" data-set="gal" data-cap="Cafetería: mamparas hacia la calle"><img src="img/r06.jpg" alt="Cafetería: mamparas hacia la calle" loading="lazy"></a><figcaption>Cafetería: mamparas hacia la calle</figcaption></figure>
+<figure data-g="3"><a class="z " href="img/r07.jpg" data-set="gal" data-cap="Departamento N3: sala"><img src="img/r07.jpg" alt="Departamento N3: sala" loading="lazy"></a><figcaption>Departamento N3: sala</figcaption></figure>
+<figure data-g="3"><a class="z " href="img/r08.jpg" data-set="gal" data-cap="Departamento N4: sala-comedor"><img src="img/r08.jpg" alt="Departamento N4: sala-comedor" loading="lazy"></a><figcaption>Departamento N4: sala-comedor</figcaption></figure>
+<figure data-g="3"><a class="z " href="img/r11.jpg" data-set="gal" data-cap="Departamento N4: dormitorio con balcón"><img src="img/r11.jpg" alt="Departamento N4: dormitorio con balcón" loading="lazy"></a><figcaption>Departamento N4: dormitorio con balcón</figcaption></figure>
+<figure data-g="4"><a class="z " href="img/r09.jpg" data-set="gal" data-cap="Dúplex N6: zona social y escalera"><img src="img/r09.jpg" alt="Dúplex N6: zona social y escalera" loading="lazy"></a><figcaption>Dúplex N6: zona social y escalera</figcaption></figure>
+<figure data-g="4"><a class="z " href="img/r10.jpg" data-set="gal" data-cap="Dúplex N7: terraza mirador"><img src="img/r10.jpg" alt="Dúplex N7: terraza mirador" loading="lazy"></a><figcaption>Dúplex N7: terraza mirador</figcaption></figure>
+</div>
  <p class="note" style="margin-top:16px">Imágenes referenciales generadas con IA a partir del modelo. El mobiliario y la decoración son sugerencias.</p>
 </div></section>
 
@@ -195,8 +288,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
  <h2>Un mismo salón, muchos tipos de evento</h2>
  <p class="lead" style="color:#b3aca2">135 m² en el primer nivel, con ingreso propio, cocina y servicios higiénicos. Elige una ambientación.</p>
  <div class="ev">
-  <div class="big"><img id="evimg" src="img/e1.jpg" alt=""></div>
-  <div class="evl" id="evl" role="group" aria-label="Ambientaciones"></div>
+  <a class="big" id="evbig" href="img/e1.jpg"><img id="evimg" src="img/e1.jpg" alt="Salón ambientado: Boda"></a>
+  <div class="evl" id="evl" role="group" aria-label="Ambientaciones"><a href="img/e1.jpg" data-i="0" data-cap="Salón: Boda" aria-current="true">Boda<span>arco floral y luces cálidas</span></a><a href="img/e2.jpg" data-i="1" data-cap="Salón: Quinceañero">Quinceañero<span>pista de baile y torta</span></a><a href="img/e3.jpg" data-i="2" data-cap="Salón: Corporativo">Corporativo<span>conferencia y coffee break</span></a><a href="img/e4.jpg" data-i="3" data-cap="Salón: Cumpleaños infantil">Cumpleaños infantil<span>juegos y dulces</span></a><a href="img/e5.jpg" data-i="4" data-cap="Salón: Fiesta andina">Fiesta andina<span>mesas largas y música</span></a><a href="img/e6.jpg" data-i="5" data-cap="Salón: Graduación">Graduación<span>DJ y fondo para fotos</span></a></div>
  </div>
  <p class="note" style="margin-top:14px">Ambientaciones sugeridas sobre la misma arquitectura del salón. Imágenes referenciales generadas con IA.</p>
 </div></section>
@@ -206,12 +299,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
  <div class="two">
   <div>
    <h3>Área útil por nivel</h3>
-   <div id="lvbars"></div>
+   <div id="lvbars"><a class="row" href="#n1" data-i="0"><span>N1 · Salón de eventos</span><div class="tr"><i style="width:100%"></i></div><b>213.17 m²</b></a><a class="row" href="#n2" data-i="1"><span>N2 · Cafetería</span><div class="tr"><i style="width:79.66%"></i></div><b>169.82 m²</b></a><a class="row" href="#n3" data-i="2"><span>N3 · Departamentos</span><div class="tr"><i style="width:78.84%"></i></div><b>168.06 m²</b></a><a class="row" href="#n4" data-i="3"><span>N4 · Departamento</span><div class="tr"><i style="width:80.21%"></i></div><b>170.99 m²</b></a><a class="row" href="#n5" data-i="4"><span>N5 · Dos unidades</span><div class="tr"><i style="width:72.18%"></i></div><b>153.87 m²</b></a><a class="row" href="#n6" data-i="5"><span>N6 · Dúplex</span><div class="tr"><i style="width:66.28%"></i></div><b>141.29 m²</b></a><a class="row" href="#n7" data-i="6"><span>N7 · Dúplex</span><div class="tr"><i style="width:36.13%"></i></div><b>77.02 m²</b></a></div>
    <p class="note" style="margin-top:10px">Total 1,094.22 m². Toca un nivel para verlo en el recorrido.</p>
   </div>
   <div>
    <h3>Área por uso</h3>
-   <div id="usebars"></div>
+   <div id="usebars"><div class="row on"><span>Vivienda</span><div class="tr"><i style="width:100%"></i></div><b>52 %</b></div><div class="row"><span>Comercio y servicios</span><div class="tr"><i style="width:44.14%"></i></div><b>23 %</b></div><div class="row"><span>Circulación común</span><div class="tr"><i style="width:27.42%"></i></div><b>14 %</b></div><div class="row"><span>Terrazas y jardineras</span><div class="tr"><i style="width:21.29%"></i></div><b>11 %</b></div><p class="note" style="margin-top:10px">Vivienda 566.8 m² · Comercio y servicios 250.2 m² · Circulación común 155.4 m² · Terrazas y jardineras 120.7 m²</p></div>
   </div>
  </div>
 </div></section>
@@ -222,8 +315,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div><p class="fig">S/ 2,670,674</p><p>Costo total estimado del edificio</p></div>
   <div><p class="fig a">S/ 2,118,862</p><p>Por invertir para terminarlo</p></div>
  </div>
- <div class="bar" id="bud"></div>
- <div class="lg" id="budl"></div>
+ <div class="bar" id="bud"><div style="width:20.66%;background:#3b3631;color:#fff">21 %</div><div style="width:24.19%;background:#b98f5f;color:#1b1916">24 %</div><div style="width:55.15%;background:#a8563e;color:#fff">55 %</div></div>
+ <div class="lg" id="budl"><div><i style="background:#3b3631"></i><b>Ejecutado</b> · S/ 551,812 <span class="note">(obra gris del N1)</span></div><div><i style="background:#b98f5f"></i><b>Falta en N1–N2</b> · S/ 646,039 <span class="note">(estructura N2, instalaciones y acabados)</span></div><div><i style="background:#a8563e"></i><b>Niveles N3–N7</b> · S/ 1,472,823 <span class="note">(vivienda, dúplex y techo)</span></div></div>
  <p class="note" style="margin-top:20px">Precios referenciales de Apurímac a diciembre de 2026, con gastos generales (12 %), utilidad (8 %) e IGV (18 %). No incluyen terreno, licencias, estudios ni mobiliario. Los precios unitarios se validan con cotizaciones antes de contratar.</p>
 </div></section>
 
@@ -258,114 +351,100 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <p>13°32′23.7″ S · 72°41′55.2″ O</p>
   <a class="btn" href="https://www.google.com/maps?q=-13.539910,-72.698663">Abrir en Google Maps</a>
  </div>
- <button class="view" data-src="img/modelo.jpg" data-cap="Vista del modelo 3D · piedra labrada en 1er y 2do nivel, color adobe desde el 3er nivel" style="border:0;padding:0"><img src="img/modelo.jpg" alt="Vista realista del modelo 3D del edificio"><span class="hint">Modelo 3D</span></button>
+ <a class="z view" href="img/modelo.jpg" data-set="ubi" data-cap="Vista del modelo 3D · piedra labrada en 1er y 2do nivel, color adobe desde el 3er nivel"><img src="img/modelo.jpg" alt="Vista realista del modelo 3D del edificio"><span class="hint">Modelo 3D</span></a>
 </div></section>
 
 <footer><div class="w"><span>AP-ART Studio · Arq. Frank Arrieta · Proyecto AP-026 Curahuasi</span><span>Juego completo: 99 láminas de arquitectura, estructuras, instalaciones y diseño interior</span><span>Este sitio registra estadísticas anónimas de visitas.</span></div></footer>
 
-<dialog id="lb" aria-label="Imagen ampliada"><div class="lb">
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden><div class="lb">
  <header><p id="lbcap"></p><button id="lbz" aria-label="Acercar o alejar">＋</button><button id="lbx" aria-label="Cerrar">✕</button></header>
  <div class="sc" id="lbsc"><img id="lbimg" alt=""></div>
  <footer><button id="lbp" aria-label="Anterior">‹</button><button id="lbn" aria-label="Siguiente">›</button></footer>
-</div></dialog>
+</div></div>
 
 <script>
-{
-const R={r13:'Fachada principal sobre la calle Occoracca',r14:'Fachada desde la calle Occoracca',r15:'Fachada frontal',r16:'Basamento de piedra labrada',r01:'Salón de eventos hacia el fondo',r17:'Salón: escenario y barra',r19:'Salón: ingreso y columnas',r04:'Hall y escalera de viviendas',r05:'Cafetería: barra con vista al valle',r06:'Cafetería: mamparas hacia la calle',r07:'Departamento N3: sala',r08:'Departamento N4: sala-comedor',r11:'Departamento N4: dormitorio con balcón',r09:'Dúplex N6: zona social y escalera',r10:'Dúplex N7: terraza mirador',e1:'Boda',e2:'Quinceañero',e3:'Corporativo',e4:'Cumpleaños infantil',e5:'Fiesta andina',e6:'Graduación'};
-const L=[
- {n:'N1',c:'+0.30',a:213.17,u:'Salón de eventos y hall de viviendas',d:['Salón de eventos de 135.5 m² con ingreso propio','Cocina, depósito y SS.HH., incluido uno accesible','Hall y escalera de viviendas independientes del salón'],r:['r01','r17','r19','r04'],l:'A-003',s:1},
- {n:'N2',c:'+4.00',a:169.82,u:'Cafetería y departamento',d:['Cafetería o local comercial de 69.1 m² con vitrina a la calle','Barra alta junto al vidrio y vista al valle','Departamento con ingreso por la escalera de viviendas'],r:['r05','r06'],l:'A-004',s:1},
- {n:'N3',c:'+6.90',a:168.06,u:'Departamentos y habitaciones',d:['Departamentos de 1 dormitorio con balcón de madera','Habitaciones con baño propio','Lavandería común'],r:['r07'],l:'A-005'},
- {n:'N4',c:'+9.80',a:170.99,u:'Departamento con dos terrazas',d:['Sala-comedor de 64.6 m² con puertas corredizas a la terraza','Dormitorios con balcón','Dos terrazas'],r:['r08','r11'],l:'A-006'},
- {n:'N5',c:'+12.70',a:153.87,u:'Dos unidades e ingreso del dúplex',d:['Departamento de 1 dormitorio','Unidad con sala-comedor, cocina abierta con isla y 2 dormitorios','Puerta propia del dúplex al pie de la escalera'],r:[],l:'A-007'},
- {n:'N6',c:'+15.60',a:141.29,u:'Dúplex, nivel inferior',d:['Recibidor y sala-comedor-cocina','Dormitorio principal con baño y oficina','Terrazas hacia el valle'],r:['r09'],l:'A-008'},
- {n:'N7',c:'+18.20',a:77.02,u:'Dúplex, terraza mirador',d:['Área social con cocina','Terraza mirador abierta en todo el perímetro','Techo metálico a dos aguas con acabado de madera'],r:['r10'],l:'A-009',t:1}
-];
-const U=[['Vivienda',566.8],['Comercio y servicios',250.2],['Circulación común',155.4],['Terrazas y jardineras',120.7]];
-const B=[['Ejecutado','obra gris del N1',551812,'#3b3631','#fff'],['Falta en N1–N2','estructura N2, instalaciones y acabados',646039,'#b98f5f','#1b1916'],['Niveles N3–N7','vivienda, dúplex y techo',1472823,'#a8563e','#fff']];
-const E=[['e1','Boda','arco floral y luces cálidas'],['e2','Quinceañero','pista de baile y torta'],['e3','Corporativo','conferencia y coffee break'],['e4','Cumpleaños infantil','juegos y dulces'],['e5','Fiesta andina','mesas largas y música'],['e6','Graduación','DJ y fondo para fotos']];
-const G=[['Fachada',['r13','r14','r15','r16']],['Salón',['r01','r17','r19']],['Hall y cafetería',['r04','r05','r06']],['Departamentos',['r07','r08','r11']],['Dúplex',['r09','r10']]];
-const $=id=>document.getElementById(id);
-const fmt=n=>n.toLocaleString('es-PE');
-let lv=0,mode='p';
+/* El contenido ya está en el HTML; esto solo agrega la interacción.
+   Sintaxis conservadora y bloques aislados para que funcione en Safari antiguo. */
+(function(){
+var doc=document;
+function el(id){return doc.getElementById(id)}
+function todos(sel,base){return Array.prototype.slice.call((base||doc).querySelectorAll(sel))}
+function parte(f){try{f()}catch(e){if(window.console)console.error(e)}}
+function marcar(lista,i){lista.forEach(function(a){if(+a.getAttribute('data-i')===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 
-/* lightbox */
-let set=[],si=0;
-const lb=$('lb');
-function show(){const [s,c]=set[si];$('lbimg').src=s;$('lbimg').alt=c;$('lbcap').textContent=c;$('lbsc').classList.remove('z');$('lbz').textContent='＋';const m=set.length>1;$('lbp').hidden=!m;$('lbn').hidden=!m}
-function open(list,i){set=list;si=i;show();if(lb.showModal){try{lb.showModal();return}catch(e){}}lb.setAttribute('open','');lb.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;display:block'}
-if(!lb.showModal){lb.close=()=>{lb.removeAttribute('open');lb.style.display='none'}}
-$('lbx').onclick=()=>lb.close();
-$('lbz').onclick=()=>{const z=$('lbsc').classList.toggle('z');$('lbz').textContent=z?'－':'＋'};
-$('lbp').onclick=()=>{si=(si-1+set.length)%set.length;show()};
-$('lbn').onclick=()=>{si=(si+1)%set.length;show()};
-lb.addEventListener('keydown',e=>{if(set.length>1&&e.key==='ArrowLeft')$('lbp').click();if(set.length>1&&e.key==='ArrowRight')$('lbn').click()});
-lb.addEventListener('click',e=>{if(e.target===$('lbsc'))lb.close()});
-
-/* edificio */
-$('bld').innerHTML='<div class="roof" aria-hidden="true"></div>'+L.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<button data-i="${i}" class="${x.s?'s':''}${x.t?' t':''}" aria-pressed="false"><span>${x.n}</span><small>${x.c}</small></button>`).join('')+'<div class="gr" aria-hidden="true"></div>';
-function pane(){
- const x=L[lv],src=mode==='p'?`img/p${lv+1}.jpg`:`img/i${lv+1}.jpg`;
- const cap=(mode==='p'?'Planta ':'Isometría ')+x.n+' · '+x.u;
- $('pane').innerHTML=`<h3>${x.n} · ${x.u}</h3>
- <div class="meta"><span>Nivel <b>${x.c} m</b></span><span>Área útil <b>${fmt(x.a)} m²</b></span><span>Lámina <b>${x.l}</b></span></div>
- <ul class="it">${x.d.map(t=>`<li>${t}</li>`).join('')}</ul>
- <div class="tabs" role="group" aria-label="Tipo de vista"><button data-m="p" aria-pressed="${mode==='p'}">Planta</button><button data-m="i" aria-pressed="${mode==='i'}">Isometría</button></div>
- <button class="view" id="vw" style="border:1px solid var(--ln);padding:0;width:100%"><img src="${src}" alt="${cap}"><span class="hint">Ampliar</span></button>
- ${x.r.length?`<div class="thumbs">${x.r.map((k,j)=>`<button data-j="${j}" aria-label="${R[k]}"><img src="img/${k}.jpg" alt="${R[k]}" loading="lazy"></button>`).join('')}</div><p class="note" style="margin-top:6px">Imágenes referenciales generadas con IA.</p>`:''}`;
- $('vw').onclick=()=>open([[`img/p${lv+1}.jpg`,'Planta '+x.n+' · '+x.u],[`img/i${lv+1}.jpg`,'Isometría '+x.n+' · '+x.u]],mode==='p'?0:1);
- $('pane').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;pane()});
- $('pane').querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>open(x.r.map(k=>[`img/${k}.jpg`,R[k]]),+b.dataset.j));
- $('bld').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===lv));
- try{localStorage.setItem('ap026-nivel',lv)}catch(e){}
+/* visor de imágenes */
+var lista=[],pos=0,antes=null,visor=el('lb');
+function pintar(){
+ var a=lista[pos],varias=lista.length>1;
+ el('lbimg').src=a.src;el('lbimg').alt=a.cap;el('lbcap').textContent=a.cap;
+ el('lbsc').className='sc';el('lbz').textContent='＋';
+ el('lbp').hidden=!varias;el('lbn').hidden=!varias;
 }
-$('bld').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lv=+b.dataset.i;pane()}});
-try{const s=+localStorage.getItem('ap026-nivel');if(s>=0&&s<7)lv=s}catch(e){}
-pane();
+function abrirVisor(l,i){lista=l;pos=i;antes=doc.activeElement;pintar();visor.hidden=false;doc.documentElement.style.overflow='hidden';el('lbx').focus()}
+function cerrarVisor(){visor.hidden=true;doc.documentElement.style.overflow='';if(antes&&antes.focus)antes.focus()}
+function mover(d){if(lista.length>1){pos=(pos+d+lista.length)%lista.length;pintar()}}
+function dato(a){return {src:a.getAttribute('href'),cap:a.getAttribute('data-cap')}}
+parte(function(){
+ el('lbx').onclick=cerrarVisor;
+ el('lbp').onclick=function(){mover(-1)};
+ el('lbn').onclick=function(){mover(1)};
+ el('lbz').onclick=function(){var z=el('lbsc').className==='sc';el('lbsc').className=z?'sc z':'sc';el('lbz').textContent=z?'－':'＋'};
+ el('lbsc').onclick=function(e){if(e.target===el('lbsc'))cerrarVisor()};
+ doc.addEventListener('keydown',function(e){
+  if(visor.hidden)return;
+  if(e.key==='Escape')cerrarVisor();
+  if(e.key==='ArrowLeft')mover(-1);
+  if(e.key==='ArrowRight')mover(1);
+  if(e.key==='Tab'){var b=todos('button',visor).filter(function(x){return !x.hidden}),i=b.indexOf(doc.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}
+ });
+ todos('a.z').forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();
+  var g=todos('a.z[data-set="'+a.getAttribute('data-set')+'"]').filter(function(x){return !x.parentNode.hidden});
+  abrirVisor(g.map(dato),g.indexOf(a));
+ })});
+});
 
-try{
-/* galería */
-let gf=-1;
-function gal(){
- const ks=gf<0?G.reduce((a,g)=>a.concat(g[1]),[]):G[gf][1];
- $('chips').innerHTML=[['Todas'],...G].map((g,i)=>`<button data-g="${i-1}" aria-pressed="${i-1===gf}">${g[0]}</button>`).join('');
- $('gal').innerHTML=ks.map((k,j)=>`<figure><button data-j="${j}" aria-label="Ampliar: ${R[k]}"><img src="img/${k}.jpg" alt="${R[k]}" loading="lazy"></button><figcaption>${R[k]}</figcaption></figure>`).join('');
- $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{gf=+b.dataset.g;gal()});
- $('gal').querySelectorAll('button').forEach(b=>b.onclick=()=>open(ks.map(k=>[`img/${k}.jpg`,R[k]]),+b.dataset.j));
-}
-gal();
+/* niveles */
+parte(function(){
+ var niveles=todos('.lvl'),botones=todos('#bld a'),panel=el('pane');
+ function vista(m){
+  panel.className=m==='i'?'pane iso':'pane';
+  todos('[data-m]',panel).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===m))});
+ }
+ function elegir(i){
+  niveles.forEach(function(n,j){n.className=j===i?'lvl on':'lvl'});
+  marcar(botones,i);
+  try{localStorage.setItem('ap026-nivel',i)}catch(e){}
+ }
+ botones.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();elegir(+a.getAttribute('data-i'))})});
+ todos('[data-m]',panel).forEach(function(b){b.addEventListener('click',function(){vista(b.getAttribute('data-m'))})});
+ todos('#lvbars a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();vista('p');elegir(+a.getAttribute('data-i'));el('recorrido').scrollIntoView()})});
+ var ini=0,h=/^#n([1-7])$/.exec(location.hash);
+ if(h)ini=h[1]-1;else try{var g=parseInt(localStorage.getItem('ap026-nivel'),10);if(g>=0&&g<7)ini=g}catch(e){}
+ vista('p');elegir(ini);
+ doc.documentElement.className+=' js';
+});
 
-}catch(e){console.error(e)}
-try{
+/* filtro de la galería */
+parte(function(){
+ var filtros=todos('#chips button'),figs=todos('#gal figure');
+ filtros.forEach(function(b){b.addEventListener('click',function(){
+  var g=b.getAttribute('data-g');
+  figs.forEach(function(f){f.hidden=g!=='-1'&&f.getAttribute('data-g')!==g});
+  filtros.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+ })});
+});
+
 /* salón */
-let ei=0;
-function ev(){
- $('evl').innerHTML=E.map((e,i)=>`<button data-i="${i}" aria-pressed="${i===ei}">${e[1]}<span>${e[2]}</span></button>`).join('');
- $('evimg').src=`img/${E[ei][0]}.jpg`;$('evimg').alt='Salón ambientado: '+E[ei][1];
- $('evl').querySelectorAll('button').forEach(b=>b.onclick=()=>{ei=+b.dataset.i;ev()});
-}
-ev();
-$('evimg').parentElement.onclick=()=>open(E.map(e=>[`img/${e[0]}.jpg`,'Salón: '+e[1]]),ei);
-
-document.querySelector('#ubicacion .view').onclick=e=>{const b=e.currentTarget;open([[b.dataset.src,b.dataset.cap]],0)};
-
-}catch(e){console.error(e)}
-try{
-/* áreas */
-const mx=Math.max(...L.map(x=>x.a));
-$('lvbars').innerHTML=L.map((x,i)=>`<div class="row" data-i="${i}" role="button" tabindex="0" style="cursor:pointer"><span>${x.n} · ${x.u.split(/,| y | con | e /)[0]}</span><div class="tr"><i style="width:${x.a/mx*100}%"></i></div><b>${fmt(x.a)} m²</b></div>`).join('');
-$('lvbars').querySelectorAll('.row').forEach(r=>{const go=()=>{lv=+r.dataset.i;mode='p';pane();location.hash='recorrido'};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-const ut=U.reduce((s,u)=>s+u[1],0);
-$('usebars').innerHTML=U.map((u,i)=>`<div class="row${i===0?' on':''}"><span>${u[0]}</span><div class="tr"><i style="width:${u[1]/U[0][1]*100}%"></i></div><b>${Math.round(u[1]/ut*100)} %</b></div>`).join('')+`<p class="note" style="margin-top:10px">${U.map(u=>u[0]+' '+fmt(u[1])+' m²').join(' · ')}</p>`;
-
-}catch(e){console.error(e)}
-try{
-/* presupuesto */
-const bt=B.reduce((s,b)=>s+b[2],0);
-$('bud').innerHTML=B.map(b=>`<div style="width:${b[2]/bt*100}%;background:${b[3]};color:${b[4]}">${Math.round(b[2]/bt*100)} %</div>`).join('');
-$('budl').innerHTML=B.map(b=>`<div><i style="background:${b[3]}"></i><b>${b[0]}</b> · S/ ${fmt(b[2])} <span class="note">(${b[1]})</span></div>`).join('');
-}catch(e){console.error(e)}
-}
+parte(function(){
+ var op=todos('#evl a'),cual=0;
+ op.forEach(function(a,i){a.addEventListener('click',function(e){
+  e.preventDefault();cual=i;marcar(op,i);
+  el('evimg').src=a.getAttribute('href');el('evimg').alt=a.getAttribute('data-cap');el('evbig').href=a.getAttribute('href');
+ })});
+ el('evbig').addEventListener('click',function(e){e.preventDefault();abrirVisor(op.map(dato),cual)});
+});
+})();
 </script>
 <script src="visitas.js"></script>
 </body>
